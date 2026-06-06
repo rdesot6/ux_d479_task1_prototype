@@ -3,9 +3,590 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Taniti Island Tourism</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            color: #222;
+        }
+
+        /* nav bar */
+        nav {
+            background-color: #1c2b30;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .site-name {
+            color: #f0e8d0;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 0.9em;
+            cursor: pointer;
+            padding: 6px 10px;
+            font-family: Arial, sans-serif;
+        }
+        nav button:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* quick tips bar */
+        .quick-tips {
+            background-color: #0d6e7d;
+            padding: 8px 20px;
+            font-size: 0.85em;
+        }
+        .quick-tips span {
+            color: #cce8ee;
+            margin-right: 6px;
+        }
+        .quick-tips a {
+            color: white;
+            margin-right: 14px;
+            text-decoration: none;
+        }
+        .quick-tips a:hover {
+            text-decoration: underline;
+        }
+
+        /* hide all pages by default, JS shows the right one */
+        .page {
+            display: none;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* simple card */
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px 18px;
+            margin-bottom: 14px;
+        }
+        .card:hover {
+            border-color: #0d6e7d;
+        }
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        /* card grid for homepage */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .card-grid .card {
+            cursor: pointer;
+        }
+
+        /* breadcrumb */
+        .breadcrumb {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 18px;
+        }
+        .breadcrumb a {
+            color: #0d6e7d;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* info box / callout */
+        .info-box {
+            background-color: #eef7f9;
+            border-left: 4px solid #0d6e7d;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-size: 0.9em;
+        }
+        .info-box.green {
+            background-color: #edf7ee;
+            border-left-color: #2e7d32;
+        }
+        .info-box.yellow {
+            background-color: #fefce8;
+            border-left-color: #b8860b;
+        }
+
+        footer {
+            background-color: #1c2b30;
+            color: #888;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.8em;
+            margin-top: 50px;
+        }
+        footer button {
+            background: none;
+            border: none;
+            color: #7ab8c8;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-family: Arial, sans-serif;
+        }
+        footer button:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    
+
+<nav>
+    <span class="site-name" onclick="showPage('home')">TANITI ISLAND</span>
+    <button onclick="showPage('getting-here')">Getting Here</button>
+    <button onclick="showPage('where-to-stay')">Where to Stay</button>
+    <button onclick="showPage('things-to-do')">Things to Do</button>
+    <button onclick="showPage('dining')">Dining</button>
+    <button onclick="showPage('visitor-info')">Visitor Info & FAQs</button>
+</nav>
+
+<div class="quick-tips">
+    <span>Quick Tips:</span>
+    <a href="#" onclick="showPage('getting-here'); return false;">✈ Getting Here</a>
+    <a href="#" onclick="showPage('where-to-stay'); return false;">🏨 Where to Stay</a>
+    <a href="#" onclick="showPage('things-to-do'); return false;">🌴 Things to Do</a>
+    <a href="#" onclick="showPage('dining'); return false;">🍽 Dining</a>
+    <a href="#" onclick="showPage('visitor-info'); return false;">💵 Currency</a>
+    <a href="#" onclick="showPage('visitor-info'); return false;">🛡 Health & Safety</a>
+</div>
+
+
+<!-- home page -->
+<div id="home" class="page">
+
+    <h1>Welcome to Taniti Island</h1>
+    <p>A small, unspoiled tropical island in the Pacific. Whether you're looking for adventure, relaxation, or a cultural experience — Taniti has something for everyone in your family.</p>
+    <br>
+    <button onclick="showPage('things-to-do')" style="padding: 10px 18px; background: #c0392b; color: white; border: none; cursor: pointer; font-size: 0.95em; margin-right: 8px;">Explore Activities</button>
+    <button onclick="showPage('where-to-stay')" style="padding: 10px 18px; background: none; color: #1c2b30; border: 1px solid #aaa; cursor: pointer; font-size: 0.95em;">Find a Place to Stay</button>
+
+    <hr style="margin: 30px 0;">
+
+    <h2>Plan Your Visit</h2>
+    <p>Here's everything you need to know — from arrival to departure.</p>
+
+    <div class="card-grid">
+
+        <div class="card" onclick="showPage('getting-here')">
+            <h3>✈️ Getting Here</h3>
+            <p>Flights, ferry connections, car rental, taxis, and island transportation options.</p>
+            <a href="#" onclick="showPage('getting-here'); return false;" style="color: #0d6e7d; font-size: 0.88em;">Learn more →</a>
+        </div>
+
+        <div class="card" onclick="showPage('where-to-stay')">
+            <h3>🏨 Where to Stay</h3>
+            <p>Beachfront resorts, hotels, vacation rentals, and guesthouses — with pricing and recommendations.</p>
+            <a href="#" onclick="showPage('where-to-stay'); return false;" style="color: #0d6e7d; font-size: 0.88em;">Browse options →</a>
+        </div>
+
+        <div class="card" onclick="showPage('things-to-do')">
+            <h3>🌊 Things to Do</h3>
+            <p>Snorkeling, hiking, volcano tours, zip-lining, kayaking, and city walks for every age and energy level.</p>
+            <a href="#" onclick="showPage('things-to-do'); return false;" style="color: #0d6e7d; font-size: 0.88em;">See activities →</a>
+        </div>
+
+        <div class="card" onclick="showPage('dining')">
+            <h3>🍽️ Dining</h3>
+            <p>Local Pacific cuisine, American-style restaurants, fresh seafood, and casual island eateries.</p>
+            <a href="#" onclick="showPage('dining'); return false;" style="color: #0d6e7d; font-size: 0.88em;">Find restaurants →</a>
+        </div>
+
+        <div class="card" onclick="showPage('visitor-info')">
+            <h3>🛡️ Health & Safety</h3>
+            <p>Medical clinic info, emergency contacts, and practical tips for first-time visitors.</p>
+            <a href="#" onclick="showPage('visitor-info'); return false;" style="color: #0d6e7d; font-size: 0.88em;">Visitor info →</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Taniti Island Tourism Board &nbsp;·&nbsp;
+            <button onclick="showPage('visitor-info')">Visitor Info & FAQs</button>
+            &nbsp;·&nbsp;
+            <button onclick="showPage('visitor-info')">Emergency Contacts</button>
+        </p>
+    </footer>
+
+</div>
+<!-- end home -->
+
+
+<!-- getting here page -->
+<div id="getting-here" class="page">
+
+    <div class="breadcrumb">
+        <a href="#" onclick="showPage('home'); return false;">Home</a> &rsaquo; Getting Here
+    </div>
+
+    <h1>Getting Here</h1>
+    <p>How to reach Taniti Island and how to get around once you arrive.</p>
+
+    <h2>Arriving on the Island</h2>
+
+    <div class="card">
+        <h3>✈️ By Air — Taniti Regional Airport</h3>
+        <p>Taniti's airport handles propeller planes and small jets, with connecting flights from major Pacific hub airports. The airport is on the north coast, roughly 15 minutes from Yellow Leaf Bay by car or taxi.</p>
+    </div>
+
+    <div class="card">
+        <h3>⛴️ By Ferry</h3>
+        <p>A daily ferry connects Taniti to the larger neighboring island. The terminal is in Taniti City's port area. Trip takes about 2–3 hours. Schedules vary seasonally — confirm before booking.</p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Getting Around the Island</h2>
+    <!-- TODO: would be nice to add a simple map here eventually -->
+
+    <div class="info-box">
+        <strong>🚗 Car Rental at the Airport</strong><br><br>
+        <strong>Taniti Auto Rentals</strong> has a desk in the airport arrivals hall, open daily 7 AM – 8 PM.
+        You need a valid driver's license and a major credit card.
+        Compact cars and small SUVs start at around <strong>$35/day</strong>.
+        Book ahead during peak season (June–August).
+    </div>
+
+    <div class="card">
+        <h3>🚕 Taxis</h3>
+        <p>Available at the airport and ferry terminal, and can be hailed throughout Taniti City. Fares are metered. Most drivers speak basic English.</p>
+    </div>
+
+    <div class="card">
+        <h3>🚌 Public Bus</h3>
+        <p>Limited service connects the airport, Taniti City, and resort areas. Runs every 1–2 hours during daylight. Cash only.</p>
+    </div>
+
+    <div class="card">
+        <h3>🚲 Bicycle Rentals</h3>
+        <p>Available by the hour or day from shops in Taniti City and Yellow Leaf Bay. A good option for exploring coastal roads. Helmets recommended.</p>
+    </div>
+
+    <footer>
+        <p>© 2026 Taniti Island Tourism Board &nbsp;·&nbsp; <button onclick="showPage('home')">← Back to Home</button></p>
+    </footer>
+
+</div>
+<!-- end getting here -->
+
+
+<!-- where to stay page -->
+<div id="where-to-stay" class="page">
+
+    <div class="breadcrumb">
+        <a href="#" onclick="showPage('home'); return false;">Home</a> &rsaquo; Where to Stay
+    </div>
+
+    <h1>Where to Stay</h1>
+    <p>From beachfront family resorts to cozy guesthouses — with pricing to help you choose the right fit.</p>
+
+    <h2>Hotels</h2>
+    <p style="color: #555; font-size: 0.9em;">All hotels include daily housekeeping, on-site dining, and front desk services. Prices are per room per night.</p>
+
+    <div class="card">
+        <h3>🌴 Taniti Beach Resort &nbsp; <span style="color: #2e7d32; font-size: 0.85em; font-weight: normal;">$$$ · $180–$240/night</span></h3>
+        <p><b>Tags:</b> Beachfront &nbsp;·&nbsp; Family Rooms Available &nbsp;·&nbsp; Pool &nbsp;·&nbsp; On-site Dining &nbsp;·&nbsp; Kids' Activity Program</p>
+        <p>Taniti's premier beachfront hotel right on Yellow Leaf Bay. <strong>Family rooms sleep up to 5 guests</strong> (2 queen beds + pull-out sofa, private balcony). Supervised kids' program daily 9 AM – 4 PM.</p>
+        <p><em>Ideal for: Families, first-time visitors, couples wanting full resort amenities.</em></p>
+    </div>
+
+    <div class="card">
+        <h3>🌺 Palm Gardens Hotel &nbsp; <span style="color: #7a5c00; font-size: 0.85em; font-weight: normal;">$$ · $95–$140/night</span></h3>
+        <p><b>Tags:</b> City Center &nbsp;·&nbsp; Garden Views &nbsp;·&nbsp; Free Breakfast</p>
+        <p>Mid-range hotel set in tropical gardens, 5-minute walk from Taniti City shops and restaurants.</p>
+        <p><em>Ideal for: Couples, solo travelers who prefer a central location.</em></p>
+    </div>
+
+    <div class="card">
+        <h3>🪸 Sunrise Inn &nbsp; <span style="color: #666; font-size: 0.85em; font-weight: normal;">$ · $45–$70/night</span></h3>
+        <p><b>Tags:</b> Budget &nbsp;·&nbsp; Near Ferry Terminal &nbsp;·&nbsp; Shared Facilities</p>
+        <p>Simple, no-frills budget option with shared bathrooms. Communal kitchen available.</p>
+        <p><em>Ideal for: Budget travelers, solo adventurers.</em></p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Vacation Rentals & Guesthouses</h2>
+    <p style="color: #555; font-size: 0.9em;">Independently operated. Most include full kitchens — good for longer stays or families watching their budget.</p>
+
+    <div class="card">
+        <h3>🏡 Blue Lagoon Vacation Rental &nbsp; <span style="color: #7a5c00; font-size: 0.85em; font-weight: normal;">$$ · $110–$150/night</span></h3>
+        <p><b>Tags:</b> Ocean View &nbsp;·&nbsp; Family-Friendly &nbsp;·&nbsp; Full Kitchen &nbsp;·&nbsp; Sleeps 6</p>
+        <p>3-bedroom home with open-plan kitchen and private ocean-view patio. Sleeps up to 6 guests.</p>
+        <p><em>Ideal for: Families, groups, extended stays.</em></p>
+    </div>
+
+    <div class="card">
+        <h3>🌸 Coconut Grove Guesthouse &nbsp; <span style="color: #666; font-size: 0.85em; font-weight: normal;">$ · $60–$85/night</span></h3>
+        <p><b>Tags:</b> Quiet &nbsp;·&nbsp; Shared Kitchen &nbsp;·&nbsp; Local Host</p>
+        <p>Family-run guesthouse with private rooms, shared kitchen, and a garden.</p>
+        <p><em>Ideal for: Couples, solo travelers wanting an authentic local experience.</em></p>
+    </div>
+
+    <div class="info-box yellow">
+        ℹ️ <strong>Booking tip:</strong> Accommodations fill up fast in summer (June–August). Book at least 60 days ahead. Most places accept Visa and Mastercard; some smaller spots prefer cash.
+        &nbsp;<a href="#" onclick="showPage('visitor-info'); return false;" style="color: #0d6e7d;">See currency info →</a>
+    </div>
+
+    <footer>
+        <p>© 2026 Taniti Island Tourism Board &nbsp;·&nbsp; <button onclick="showPage('home')">← Back to Home</button></p>
+    </footer>
+
+</div>
+<!-- end where to stay -->
+
+
+<!-- things to do page -->
+<div id="things-to-do" class="page">
+
+    <div class="breadcrumb">
+        <a href="#" onclick="showPage('home'); return false;">Home</a> &rsaquo; Things to Do
+    </div>
+
+    <h1>Things to Do</h1>
+    <p>Snorkeling, hiking, volcano tours, zip-lining, kayaking, city walks and more — adventures for every age and energy level.</p>
+
+    <div class="info-box green">
+        👨‍👩‍👧‍👦 <strong>Traveling with kids?</strong> Activities marked <strong>[Kids Welcome]</strong> are suitable for children.
+    </div>
+
+    <h2>Water & Beach</h2>
+
+    <div class="card">
+        <h3>🤿 Snorkeling Tours &nbsp; <small style="color: #2e7d32;">[Kids Welcome — Ages 8+]</small></h3>
+        <p>Guided tours departing daily from Yellow Leaf Bay. Coral reefs, sea turtles, tropical fish. All equipment provided. Shallow and deep-water options available.</p>
+    </div>
+
+    <div class="card">
+        <h3>🏄 Kayak & Paddleboard &nbsp; <small style="color: #2e7d32;">[Kids Welcome — Ages 10+]</small></h3>
+        <p>Rent by the hour from Yellow Leaf Bay beach center. Calm lagoon waters. Life jackets provided at no extra charge.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎣 Deep-Sea Fishing Charters &nbsp; <small style="color: #888;">[Ages 14+]</small></h3>
+        <p>Half- and full-day charters from Taniti City port. Mahi-mahi, tuna, and marlin. All equipment and bait provided.</p>
+    </div>
+
+    <h2>Land & Nature</h2>
+
+    <div class="card">
+        <h3>🦅 Jungle Zip-Lining &nbsp; <small style="color: #2e7d32;">[Kids Welcome — Ages 10+, min. 75 lbs]</small></h3>
+        <p>Six lines through the rainforest canopy with panoramic island views. Safety briefing and equipment included. One of the island's most popular activities — book ahead.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌋 Volcano Hiking Tour</h3>
+        <p>Half-day guided hike to the crater rim with 360° views of the island. Moderate fitness required.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌿 Rainforest Nature Walk &nbsp; <small style="color: #2e7d32;">[Kids Welcome — All Ages]</small></h3>
+        <p>A gentle guided walk led by a local naturalist. Native plants, birds, island ecology. Easy and suitable for all ages.</p>
+    </div>
+
+    <div class="card">
+        <h3>🏛️ Taniti City Cultural Tour &nbsp; <small style="color: #2e7d32;">[Kids Welcome — All Ages]</small></h3>
+        <p>90-minute walking tour of the city — the market, cultural sites, historic buildings, and local artisans.</p>
+    </div>
+
+    <div class="info-box">
+        📍 <strong>Booking:</strong> Most guided tours can be booked through your hotel concierge or at the Tourism Board office in Taniti City. Book zip-lining and volcano tours in advance — limited daily capacity.
+    </div>
+
+    <footer>
+        <p>© 2026 Taniti Island Tourism Board &nbsp;·&nbsp; <button onclick="showPage('home')">← Back to Home</button></p>
+    </footer>
+
+</div>
+<!-- end things to do -->
+
+
+<!-- dining page -->
+<div id="dining" class="page">
+
+    <div class="breadcrumb">
+        <a href="#" onclick="showPage('home'); return false;">Home</a> &rsaquo; Dining
+    </div>
+
+    <h1>Dining on Taniti</h1>
+    <p>From fresh Pacific seafood to American comfort food — something to satisfy every taste on the island.</p>
+
+    <h2>American-Style Restaurants</h2>
+
+    <div class="card">
+        <h3>🍔 Island Americana Grill &nbsp; <span style="color: #888; font-weight: normal; font-size: 0.85em;">American · $$</span></h3>
+        <p><b>Tags:</b> American-Style &nbsp;·&nbsp; Family-Friendly &nbsp;·&nbsp; Kids Menu &nbsp;·&nbsp; Near Beach &nbsp;·&nbsp; Takeout Available</p>
+        <p>The most popular American-style restaurant on Taniti. Burgers, sandwiches, grilled chicken, milkshakes, and fries. Full kids' menu available. On the main strip at Yellow Leaf Bay.</p>
+        <p style="color: #555; font-size: 0.88em;">Open daily 11 AM – 9 PM</p>
+    </div>
+
+    <div class="card">
+        <h3>🍕 Pacific Pies & Pasta &nbsp; <span style="color: #888; font-weight: normal; font-size: 0.85em;">American-Italian · $$</span></h3>
+        <p><b>Tags:</b> American-Style &nbsp;·&nbsp; Family-Friendly &nbsp;·&nbsp; Kids Menu &nbsp;·&nbsp; City Center</p>
+        <p>Wood-fired pizza, pasta, and classic American comfort food in Taniti City. Popular with locals and visitors alike.</p>
+        <p style="color: #555; font-size: 0.88em;">Open Mon–Sat, 12 PM – 9 PM</p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Local & Pacific Cuisine</h2>
+
+    <div class="card">
+        <h3>🐟 The Coral Kitchen &nbsp; <span style="color: #888; font-weight: normal; font-size: 0.85em;">Pacific Seafood · $$$</span></h3>
+        <p><b>Tags:</b> Beachfront &nbsp;·&nbsp; Seafood Specialties &nbsp;·&nbsp; Sunset Views</p>
+        <p>Daily menus around fresh local catches — mahi-mahi, coconut crab curry, tropical fruit desserts. Reservations recommended at dinner.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌴 City Market Food Stalls &nbsp; <span style="color: #888; font-weight: normal; font-size: 0.85em;">Street Food · $</span></h3>
+        <p><b>Tags:</b> Budget &nbsp;·&nbsp; Casual &nbsp;·&nbsp; Most Authentic</p>
+        <p>A dozen stalls in Taniti City's outdoor market. Local snacks, grilled meats, tropical juices, traditional island dishes. The most affordable and authentic option on the island.</p>
+        <p style="color: #555; font-size: 0.88em;">Open daily 7 AM – 6 PM</p>
+    </div>
+
+    <div class="info-box">
+        💳 <strong>Payment note:</strong> Most sit-down restaurants accept Visa and Mastercard. Market stalls and smaller eateries typically prefer cash.
+        &nbsp;<a href="#" onclick="showPage('visitor-info'); return false;" style="color: #0d6e7d;">See full currency info →</a>
+    </div>
+
+    <footer>
+        <p>© 2026 Taniti Island Tourism Board &nbsp;·&nbsp; <button onclick="showPage('home')">← Back to Home</button></p>
+    </footer>
+
+</div>
+<!-- end dining -->
+
+
+<!-- visitor info page -->
+<div id="visitor-info" class="page">
+
+    <div class="breadcrumb">
+        <a href="#" onclick="showPage('home'); return false;">Home</a> &rsaquo; Visitor Info & FAQs
+    </div>
+
+    <h1>Visitor Info & FAQs</h1>
+    <p>Currency, health & safety, language, and answers to common visitor questions — all in one place.</p>
+
+    <h2>Currency & Money</h2>
+
+    <div class="info-box green">
+        <strong>💵 U.S. Dollars Are the Currency on Taniti</strong><br><br>
+        If you're arriving from the United States, you don't need to exchange currency. The U.S. dollar is the official and only currency accepted on the island.
+    </div>
+
+    <div class="card">
+        <h3>💳 Credit & Debit Cards</h3>
+        <p><strong>Visa and Mastercard are accepted</strong> at most hotels, full-service restaurants, and larger shops. American Express is accepted at select locations. Smaller vendors and market stalls typically prefer or require cash.</p>
+    </div>
+
+    <div class="card">
+        <h3>🏧 ATMs</h3>
+        <p>One ATM is located in Taniti City near the central market. International withdrawal fees may apply. We recommend arriving with some U.S. cash for smaller vendors and market purchases.</p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Health & Safety</h2>
+
+    <div class="info-box green">
+        <strong>🛡️ Taniti Is a Safe Destination</strong><br><br>
+        Taniti has a low crime rate and is considered safe for all visitors, including families with children. Standard travel precautions apply — keep belongings secure in busy areas.
+    </div>
+
+    <div class="card">
+        <h3>🏥 Medical Clinic</h3>
+        <p><strong>Taniti Medical Clinic</strong> is in Taniti City, about 10 minutes from Yellow Leaf Bay. Open Mon–Sat, 8 AM – 6 PM. For after-hours emergencies, use the emergency entrance or call:</p>
+        <p style="font-size: 1.05em;">🚨 <strong>Emergency Number: 555-911</strong></p>
+    </div>
+
+    <div class="card">
+        <h3>🌞 Sun & Ocean Safety</h3>
+        <p>Use SPF 30+ sunscreen and reapply every 2 hours. Use reef-safe sunscreen. Check posted safety flags before entering the water — currents vary by beach location.</p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Language</h2>
+
+    <div class="card">
+        <h3>🗣️ English on Taniti</h3>
+        <p>Taniti has its own local language spoken among residents, but <strong>English is widely used</strong> in tourist areas, hotels, restaurants, and shops. Most hospitality staff speak conversational English.</p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="card">
+        <p><strong>Q: Are U.S. credit cards accepted on Taniti?</strong></p>
+        <p>Yes. Visa and Mastercard are accepted at most hotels, full-service restaurants, and shops. American Express at select locations. Smaller vendors and market stalls generally prefer cash.</p>
+    </div>
+
+    <div class="card">
+        <p><strong>Q: Do I need a passport to visit?</strong></p>
+        <p>Yes. All international visitors must present a valid passport on arrival.</p>
+    </div>
+
+    <div class="card">
+        <p><strong>Q: Is the tap water safe to drink?</strong></p>
+        <p>In Taniti City and the main resort areas, yes. In more remote areas, use bottled water to be safe. Bottled water is widely available.</p>
+    </div>
+
+    <div class="card">
+        <p><strong>Q: When is the best time to visit?</strong></p>
+        <p>Peak season is June–August — warm, sunny, great for beaches. May and September are good shoulder options with fewer crowds. December–February is the rainy season and is generally not recommended for beach trips.</p>
+    </div>
+
+    <div class="card">
+        <p><strong>Q: Is Taniti good for young children?</strong></p>
+        <p>Yes, very family-friendly. Yellow Leaf Bay has calm lagoon water ideal for young swimmers. The beach resort has a supervised kids' program. Snorkeling (8+), zip-lining (10+), and the rainforest walk (all ages) are great for older kids.</p>
+    </div>
+
+    <div class="card">
+        <p><strong>Q: How do I get around without a car?</strong></p>
+        <p>Taxis are available at the airport, ferry terminal, and most hotels. A public bus connects major areas, though service frequency is limited. Bike rentals are popular along the coast. Most Yellow Leaf Bay attractions are within walking distance of the main hotels.</p>
+    </div>
+
+    <footer>
+        <p>© 2026 Taniti Island Tourism Board &nbsp;·&nbsp; Emergency: 555-911 &nbsp;·&nbsp; <button onclick="showPage('home')">← Back to Home</button></p>
+    </footer>
+
+</div>
+<!-- end visitor info -->
+
+
+<script>
+    function showPage(id) {
+        var pages = document.querySelectorAll('.page');
+        for (var i = 0; i < pages.length; i++) {
+            pages[i].style.display = 'none';
+        }
+        var target = document.getElementById(id);
+        if (target) {
+            target.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+    }
+
+    // show home page on load
+    document.getElementById('home').style.display = 'block';
+</script>
+
 </body>
 </html>
