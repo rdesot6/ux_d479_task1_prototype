@@ -1,1 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Taniti — Your Island Paradise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 
+    <style>
+        :root {
+            --ocean:      #0D2137;
+            --coral:      #E8734A;
+            --cream:      #F5EDD8;
+            --green:      #2D6A4F;
+            --amber:      #D4A853;
+            --light:      #FDFAF4;
+            --text:       #1A1A2E;
+            --muted:      #5A5A6E;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+            background: rgba(13,33,55,0.96);
+            backdrop-filter: blur(12px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px; height: 64px;
+            border-bottom: 1px solid rgba(212,168,83,0.25);
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem; font-weight: 300; letter-spacing: .08em;
+            color: var(--cream); text-decoration: none;
+        }
+        .nav-logo em { color: var(--amber); font-style: italic; }
+
+        .nav-links { display: flex; list-style: none; gap: 28px; }
+        .nav-links a {
+            color: rgba(245,237,216,.75); text-decoration: none;
+            font-size: .72rem; font-weight: 600;
+            letter-spacing: .14em; text-transform: uppercase;
+            transition: color .2s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--amber); }
+
+        #hero {
+            min-height: 100vh;
+            background: linear-gradient(150deg, #0D2137 0%, #1A3A5C 45%, #2D6A4F 100%);
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative; overflow: hidden;
+            padding: 96px 40px 80px;
+        }
+        #hero::before {
+            content: '';
+            position: absolute; bottom: -1px; left: 0; right: 0; height: 110px;
+            background: var(--light);
+            clip-path: ellipse(62% 100% at 50% 100%);
+        }
+        #hero::after {
+            content: '';
+            position: absolute; top: 0; right: 0; width: 420px; height: 420px;
+            background-image: radial-gradient(circle, rgba(212,168,83,.18) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            border-radius: 0 0 0 50%;
+            pointer-events: none;
+        }
+        .hero-content { max-width: 820px; position: relative; z-index: 1; }
+
+        .hero-eyebrow {
+            font-size: .72rem; font-weight: 600;
+            letter-spacing: .28em; text-transform: uppercase;
+            color: var(--amber); margin-bottom: 18px;
+            opacity: 0; animation: fadeUp .8s ease .2s forwards;
+        }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem,8vw,6rem); font-weight: 300;
+            color: var(--cream); line-height: 1.05; margin-bottom: 22px;
+            opacity: 0; animation: fadeUp .8s ease .4s forwards;
+        }
+        .hero-title em { color: var(--amber); font-style: italic; }
+        .hero-sub {
+            font-size: 1.1rem; font-weight: 300;
+            color: rgba(245,237,216,.72); max-width: 540px;
+            margin: 0 auto 40px;
+            opacity: 0; animation: fadeUp .8s ease .6s forwards;
+        }
+        .hero-cta {
+            display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+            opacity: 0; animation: fadeUp .8s ease .8s forwards;
+        }
+
+        .btn-primary {
+            background: var(--coral); color: #fff;
+            padding: 13px 30px; border: none; border-radius: 3px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .75rem; font-weight: 600;
+            letter-spacing: .1em; text-transform: uppercase;
+            text-decoration: none; cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+        .btn-primary:hover { background: #d45f33; transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent; color: var(--cream);
+            padding: 13px 30px; border: 1px solid rgba(245,237,216,.35); border-radius: 3px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: .75rem; font-weight: 600;
+            letter-spacing: .1em; text-transform: uppercase;
+            text-decoration: none;
+            transition: border-color .2s, color .2s;
+        }
+        .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+        .anchor { display: block; height: 64px; margin-top: -64px; visibility: hidden; }
+
+        section { padding: 100px 40px; }
+        .inner { max-width: 1200px; margin: 0 auto; }
+
+        .sec-label {
+            font-size: .68rem; font-weight: 600;
+            letter-spacing: .26em; text-transform: uppercase;
+            color: var(--coral); margin-bottom: 10px;
+        }
+        .sec-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem,4vw,3rem); font-weight: 400;
+            color: var(--ocean); line-height: 1.15; margin-bottom: 14px;
+        }
+        .sec-rule { width: 54px; height: 2px; background: var(--coral); margin: 14px 0 20px; }
+        .sec-desc { font-size: 1rem; color: var(--muted); max-width: 540px; font-weight: 300; }
+        .sec-header { margin-bottom: 56px; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px,1fr)); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 24px; }
+
+        .card {
+            background: #fff; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 2px 16px rgba(13,33,55,.06);
+            transition: transform .25s, box-shadow .25s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 36px rgba(13,33,55,.12); }
+
+        .card-img {
+            height: 196px; display: flex;
+            align-items: flex-end; padding: 14px; gap: 7px; flex-wrap: wrap;
+            position: relative;
+        }
+        .card-icon {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            font-size: 3rem; opacity: .35; pointer-events: none;
+        }
+        .card-body { padding: 22px 24px 26px; }
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem; font-weight: 600;
+            color: var(--ocean); margin-bottom: 8px;
+        }
+        .card-text { font-size: .88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.65; }
+
+        .badge {
+            display: inline-block; padding: 4px 10px;
+            border-radius: 20px; font-size: .66rem;
+            font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        }
+        .b-beach  { background: rgba(13,33,55,.72);  color: var(--cream); }
+        .b-family { background: var(--coral);         color: #fff; }
+        .b-amenity{ background: rgba(45,106,79,.13); color: var(--green); }
+        .b-age    { background: var(--amber);         color: var(--ocean); }
+        .b-local  { background: rgba(13,33,55,.68);  color: var(--cream); }
+        .b-intl   { background: rgba(58,138,196,.8); color: #fff; }
+        .b-am     { background: rgba(232,115,74,.15);color: var(--coral); border: 1px solid rgba(232,115,74,.4); }
+
+        .amenity-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+        .drow { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; font-size: .85rem; color: var(--muted); }
+        .drow .di { min-width: 16px; }
+
+        .stars { color: var(--amber); font-size: .8rem; margin-bottom: 6px; }
+        .price  { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+        .price strong { font-size: .95rem; color: var(--ocean); }
+
+        .ci-1 { background: linear-gradient(135deg,#1A7A8A,#0D4F6A); }
+        .ci-2 { background: linear-gradient(135deg,#2D6A4F,#1A3A2F); }
+        .ci-3 { background: linear-gradient(135deg,#5A8A3F,#2D5A20); }
+        .ci-4 { background: linear-gradient(135deg,#C4803A,#8A5020); }
+        .ai-1 { background: linear-gradient(135deg,#0D7A8A,#0D4F6A); }
+        .ai-2 { background: linear-gradient(135deg,#2D6A4F,#0D3A2A); }
+        .ai-3 { background: linear-gradient(135deg,#4A8AC4,#1A4A7A); }
+        .ai-4 { background: linear-gradient(135deg,#8A4FC4,#4A1A7A); }
+        .ai-5 { background: linear-gradient(135deg,#C48A4F,#7A4A1A); }
+        .ai-6 { background: linear-gradient(135deg,#4AC48A,#1A7A4A); }
+        .di-1 { background: linear-gradient(135deg,#C4623A,#8A3A1A); }
+        .di-2 { background: linear-gradient(135deg,#3A8AC4,#1A4A7A); }
+        .di-3 { background: linear-gradient(135deg,#8AC43A,#4A7A1A); }
+        .di-4 { background: linear-gradient(135deg,#C4A83A,#7A641A); }
+
+        #transportation { background: var(--ocean); }
+        #transportation .sec-title { color: var(--cream); }
+        #transportation .sec-label { color: var(--amber); }
+        #transportation .sec-desc  { color: rgba(245,237,216,.68); }
+        #transportation .sec-rule  { background: var(--amber); }
+
+        .t-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 22px; }
+
+        .t-card {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(212,168,83,.22);
+            border-radius: 8px; padding: 30px;
+            transition: background .2s;
+        }
+        .t-card:hover { background: rgba(255,255,255,.08); }
+
+        .t-icon  { font-size: 2rem; margin-bottom: 14px; }
+        .t-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem; color: var(--amber); margin-bottom: 10px;
+        }
+        .t-text  { font-size: .87rem; color: rgba(245,237,216,.72); line-height: 1.7; margin-bottom: 14px; }
+
+        .hbox {
+            background: rgba(212,168,83,.11);
+            border-left: 3px solid var(--amber);
+            padding: 14px 16px; border-radius: 0 4px 4px 0;
+        }
+        .hbox p { font-size: .83rem; color: rgba(245,237,216,.88); line-height: 1.65; }
+        .hbox strong { color: var(--amber); }
+
+        #travel-info { background: var(--cream); }
+
+        .i-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 28px; }
+        .i-card {
+            background: #fff; border-radius: 8px; padding: 30px;
+            border-top: 4px solid var(--coral);
+        }
+        .i-icon  { font-size: 1.7rem; margin-bottom: 12px; }
+        .i-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem; font-weight: 600;
+            color: var(--ocean); margin-bottom: 9px;
+        }
+        .i-text  { font-size: .87rem; color: var(--muted); line-height: 1.7; }
+        .i-hl {
+            margin-top: 12px; background: rgba(45,106,79,.08);
+            border-radius: 4px; padding: 10px 14px;
+            font-size: .83rem; color: var(--green); font-weight: 600;
+        }
+
+        .faq-wrap { max-width: 760px; margin-top: 72px; }
+        .faq-item { border-bottom: 1px solid rgba(13,33,55,.1); padding: 22px 0; }
+        .faq-q {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem; font-weight: 600;
+            color: var(--ocean); margin-bottom: 8px;
+        }
+        .faq-a { font-size: .87rem; color: var(--muted); line-height: 1.7; }
+
+        footer {
+            background: var(--ocean); color: rgba(245,237,216,.55);
+            text-align: center; padding: 52px 40px;
+        }
+        .f-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem; font-weight: 300;
+            color: var(--cream); margin-bottom: 6px;
+        }
+        .f-logo em { color: var(--amber); font-style: italic; }
+        footer p { font-size: .78rem; margin-top: 10px; }
+
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.shown { opacity: 1; transform: none; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            section { padding: 70px 20px; }
+            #hero { padding: 88px 20px 70px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#hero" class="nav-logo">Visit <em>Taniti</em></a>
+    <ul class="nav-links">
+        <li><a href="#accommodations">Stay</a></li>
+        <li><a href="#activities">Do</a></li>
+        <li><a href="#dining">Eat</a></li>
+        <li><a href="#transportation">Getting Around</a></li>
+        <li><a href="#travel-info">Travel Info</a></li>
+    </ul>
+</nav>
+
+<section id="hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to the Pacific's Best-Kept Secret</p>
+        <h1 class="hero-title">Discover<br><em>Taniti Island</em></h1>
+        <p class="hero-sub">A small, unspoiled island paradise in the Pacific — where lush rainforests meet turquoise waters and the world moves a little slower.</p>
+        <div class="hero-cta">
+            <a href="#accommodations" class="btn-primary">Find a Place to Stay</a>
+            <a href="#activities" class="btn-outline">Explore Activities</a>
+        </div>
+    </div>
+</section>
+
+<span class="anchor" id="accommodations"></span>
+<section>
+    <div class="inner">
+        <div class="sec-header reveal">
+            <p class="sec-label">Where to Stay</p>
+            <h2 class="sec-title">Accommodations on Taniti</h2>
+            <div class="sec-rule"></div>
+            <p class="sec-desc">From beachfront resorts with family suites to cozy jungle lodges — a place for every traveler.</p>
+        </div>
+
+        <div class="grid-2">
+
+            <div class="card reveal">
+                <div class="card-img ci-1">
+                    <span class="card-icon">🏨</span>
+                    <span class="badge b-beach">Beachfront</span>
+                    <span class="badge b-family">Family Rooms Available</span>
+                </div>
+                <div class="card-body">
+                    <div class="stars">★★★★★</div>
+                    <h3 class="card-title">Taniti Beach Resort &amp; Suites</h3>
+                    <p class="card-text">Our premier beachfront resort sits directly on Taniti's stunning white-sand shore. Spacious <strong>family rooms</strong> sleep up to 6 guests and include a kitchenette, two queen beds, a sleeper sofa, and a private balcony overlooking the ocean. Voted Best Family Resort two years running.</p>
+                    <ul class="amenity-list">
+                        <li><span class="badge b-amenity">Pool</span></li>
+                        <li><span class="badge b-amenity">Kids' Club</span></li>
+                        <li><span class="badge b-amenity">Free Breakfast</span></li>
+                        <li><span class="badge b-amenity">Beach Access</span></li>
+                        <li><span class="badge b-amenity">Free Wi-Fi</span></li>
+                    </ul>
+                    <div class="drow" style="margin-top:14px"><span class="di">📍</span><span>1 Shoreline Drive, Taniti City — Direct beachfront, 5 min from Taniti Marina</span></div>
+                    <p class="price">From <strong>$189/night</strong> · Family rooms from <strong>$249/night</strong></p>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ci-4">
+                    <span class="card-icon">🌴</span>
+                    <span class="badge b-beach">Near the Beach</span>
+                </div>
+                <div class="card-body">
+                    <div class="stars">★★★★</div>
+                    <h3 class="card-title">Palm Cove Inn</h3>
+                    <p class="card-text">A charming boutique hotel just a 3-minute walk from Taniti's main beach. Intimate and locally owned, Palm Cove Inn offers cozy standard and deluxe rooms with a laid-back, authentic island atmosphere. Perfect for couples and solo travelers.</p>
+                    <ul class="amenity-list">
+                        <li><span class="badge b-amenity">Garden Patio</span></li>
+                        <li><span class="badge b-amenity">Free Wi-Fi</span></li>
+                        <li><span class="badge b-amenity">Island Tours Desk</span></li>
+                    </ul>
+                    <div class="drow" style="margin-top:14px"><span class="di">📍</span><span>44 Coconut Lane, Taniti City — 3-min walk to beach</span></div>
+                    <p class="price">From <strong>$105/night</strong></p>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ci-2">
+                    <span class="card-icon">🌿</span>
+                    <span class="badge b-amenity">Inland — Rainforest</span>
+                </div>
+                <div class="card-body">
+                    <div class="stars">★★★★</div>
+                    <h3 class="card-title">Taniti Rainforest Lodge</h3>
+                    <p class="card-text">An eco-retreat nestled in Taniti's lush jungle interior. Wake up to birdsong, explore canopy trails from your doorstep, and unwind in open-air bungalows designed to blend into the landscape. Ideal for nature lovers and adventure seekers.</p>
+                    <ul class="amenity-list">
+                        <li><span class="badge b-amenity">Guided Hikes</span></li>
+                        <li><span class="badge b-amenity">Yoga Deck</span></li>
+                        <li><span class="badge b-amenity">Organic Meals</span></li>
+                    </ul>
+                    <div class="drow" style="margin-top:14px"><span class="di">📍</span><span>Rainforest Trail Rd, North Taniti — 20 min from city center</span></div>
+                    <p class="price">From <strong>$139/night</strong></p>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ci-3">
+                    <span class="card-icon">🏖️</span>
+                    <span class="badge b-beach">Beachfront</span>
+                    <span class="badge b-family">Family Rooms Available</span>
+                </div>
+                <div class="card-body">
+                    <div class="stars">★★★</div>
+                    <h3 class="card-title">Sandy Shores Hotel</h3>
+                    <p class="card-text">A budget-friendly option right on the beach. Sandy Shores offers comfortable standard rooms and spacious <strong>family suites</strong> that connect two rooms with a shared living area — great value for families who want sand, sun, and surf without the resort price tag.</p>
+                    <ul class="amenity-list">
+                        <li><span class="badge b-amenity">Beach Access</span></li>
+                        <li><span class="badge b-amenity">Outdoor Grill</span></li>
+                        <li><span class="badge b-amenity">Bike Rentals</span></li>
+                    </ul>
+                    <div class="drow" style="margin-top:14px"><span class="di">📍</span><span>7 Beach Road, Taniti City — Steps from the shoreline</span></div>
+                    <p class="price">From <strong>$89/night</strong> · Family suites from <strong>$129/night</strong></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<span class="anchor" id="activities"></span>
+<section style="background:var(--cream)">
+    <div class="inner">
+        <div class="sec-header reveal">
+            <p class="sec-label">Things to Do</p>
+            <h2 class="sec-title">Activities &amp; Experiences</h2>
+            <div class="sec-rule"></div>
+            <p class="sec-desc">From underwater adventures to cultural tours — unforgettable experiences for every age and interest.</p>
+        </div>
+
+        <div class="grid-3">
+
+            <div class="card reveal">
+                <div class="card-img ai-1">
+                    <span class="card-icon">🤿</span>
+                    <span class="badge b-age">Ages 8+</span>
+                    <span class="badge b-family">Great for Families</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Coral Reef Snorkeling Tour</h3>
+                    <p class="card-text">Explore Taniti's breathtaking reef with a guided snorkeling tour. Kids and adults love spotting colorful tropical fish, sea turtles, and vibrant coral formations. All equipment provided; beginner-friendly instruction included. <strong>Suitable for children ages 8 and up</strong>, making it perfect for kids ages 10 and 13.</p>
+                    <div class="drow"><span class="di">⏱</span><span>2–3 hours · Daily at 9 AM &amp; 2 PM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>Taniti Marina, Pier 3</span></div>
+                    <div class="drow"><span class="di">💰</span><span>$35/adult · $20/child (under 16)</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ai-2">
+                    <span class="card-icon">🦜</span>
+                    <span class="badge b-age">All Ages</span>
+                    <span class="badge b-family">Great for Families</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Taniti Rainforest Nature Walk</h3>
+                    <p class="card-text">Discover the wildlife and plant life of Taniti's rainforest on this guided walking tour. Children will love spotting exotic birds, insects, and rare flowers. Expert naturalist guides make the experience educational and fun for <strong>all ages, including children ages 10 and 13</strong>.</p>
+                    <div class="drow"><span class="di">⏱</span><span>2 hours · Morning departures at 8 AM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>North Taniti Trailhead — shuttle available from city</span></div>
+                    <div class="drow"><span class="di">💰</span><span>$25/adult · $15/child</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ai-3">
+                    <span class="card-icon">🚤</span>
+                    <span class="badge b-age">Ages 5+</span>
+                    <span class="badge b-family">Great for Families</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Glass-Bottom Boat Tour</h3>
+                    <p class="card-text">See the wonders of Taniti's underwater world without getting wet! Our glass-bottom boat tours showcase coral reefs, tropical fish, and sea turtles through a window in the hull. <strong>No swimming required — suitable for ages 5 and up</strong>, including children ages 10 and 13.</p>
+                    <div class="drow"><span class="di">⏱</span><span>90 minutes · Multiple daily departures</span></div>
+                    <div class="drow"><span class="di">📍</span><span>Taniti Marina, Pier 1</span></div>
+                    <div class="drow"><span class="di">💰</span><span>$28/adult · $16/child</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ai-5">
+                    <span class="card-icon">🪂</span>
+                    <span class="badge b-age">Ages 10+</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Jungle Canopy Zip-Line</h3>
+                    <p class="card-text">Soar above Taniti's rainforest canopy on six zip-lines ranging from beginner to advanced. Stunning views of the island and ocean below. <strong>Minimum age is 10</strong> — ideal for kids ages 10 and 13 seeking a thrill.</p>
+                    <div class="drow"><span class="di">⏱</span><span>2.5 hours · Morning &amp; afternoon sessions</span></div>
+                    <div class="drow"><span class="di">📍</span><span>Taniti Adventure Park, Jungle Road</span></div>
+                    <div class="drow"><span class="di">💰</span><span>$55/person · Ages 10+ · Min. 60 lbs</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img ai-4">
+                    <span class="card-icon">🏛️</span>
+                    <span class="badge b-age">All Ages</span>
+                    <span class="badge b-family">Great for Families</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Tanitian Cultural Village Tour</h3>
+                    <p class="card-text">Step inside the living history of Taniti at our authentic cultural village. Enjoy traditional dance performances, local craft demonstrations, coconut-weaving workshops, and a guided history of the island's indigenous people. A deeply enriching experience for all ages.</p>
+                    <div class="drow"><span class="di">⏱</span><span>3 hours · Tue, Thu, Sat at 10 AM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>Heritage Village Road, Central Taniti</span></div>
+                    <div class="drow"><span class="di">💰</span><span>$20/adult · $10/child (under 12 free)</span></div>
+                </div>
+            </div>
+
+           <div class="card reveal">
+                <div class="card-img ai-6">
+                    <span class="card-icon">🌋</span>
+                    <span class="badge b-age">Ages 12+</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Volcano Summit Hike</h3>
+                    <p class="card-text">Hike to the rim of Taniti's dormant volcano for panoramic views that are among the most spectacular in the Pacific. Winds through unique volcanic landscapes. Suitable for teens 13 and older with basic fitness — a great option for adventurous older kids.</p>
+                    <div class="drow"><span class="di">⏱</span><span>5–6 hours · Departs 6 AM daily</span></div>
+                    <div class="drow"><span class="di">📍</span><span>Volcano Base Camp, Eastern Taniti</span></div>
+                    <div class="drow"><span class="di">💰</span><span>$65/person · Ages 12+ recommended</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<span class="anchor" id="dining"></span>
+<section>
+    <div class="inner">
+        <div class="sec-header reveal">
+            <p class="sec-label">Where to Eat</p>
+            <h2 class="sec-title">Dining on Taniti</h2>
+            <div class="sec-rule"></div>
+            <p class="sec-desc">From fresh island seafood to American favorites — Taniti's dining scene has something for every palate.</p>
+        </div>
+
+        <div class="grid-2">
+
+            <div class="card reveal">
+                <div class="card-img di-1">
+                    <span class="card-icon">🍔</span>
+                    <span class="badge b-am">American-Style</span>
+                    <span class="badge b-family">Family Friendly</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">The Anchor Grill</h3>
+                    <p class="card-text">Taniti's go-to spot for <strong>American comfort food</strong>. Enjoy thick-cut burgers, hand-cut steaks, loaded sandwiches, milkshakes, and classic sides in a casual, lively atmosphere. Kid-friendly with a dedicated children's menu — the most popular restaurant on the island for American-style dining.</p>
+                    <div class="drow"><span class="di">🍽️</span><span><strong>Cuisine:</strong> American — Burgers, Steaks, Sandwiches, Comfort Food</span></div>
+                    <div class="drow"><span class="di">⏰</span><span>Open daily 11 AM – 10 PM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>22 Harbor Street, Taniti City</span></div>
+                    <div class="drow"><span class="di">💳</span><span>Accepts U.S. credit cards · Cash accepted</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img di-4">
+                    <span class="card-icon">🐟</span>
+                    <span class="badge b-local">Local Tanitian</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Mama Tani's Kitchen</h3>
+                    <p class="card-text">A beloved institution among locals, Mama Tani's serves authentic island cuisine made from generations-old family recipes. Feast on fresh grilled fish, taro root dishes, coconut curries, and tropical fruit platters. Don't miss the nightly catch special.</p>
+                    <div class="drow"><span class="di">🍽️</span><span><strong>Cuisine:</strong> Local Tanitian — Fresh Seafood, Island Specialties</span></div>
+                    <div class="drow"><span class="di">⏰</span><span>Open Tue–Sun 12 PM – 9 PM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>5 Market Square, Taniti Village</span></div>
+                    <div class="drow"><span class="di">💳</span><span>Cash preferred · Some credit cards accepted</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img di-2">
+                    <span class="card-icon">🌏</span>
+                    <span class="badge b-intl">International Fusion</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Taniti Fusion Kitchen</h3>
+                    <p class="card-text">A modern dining experience blending Pacific Island ingredients with Asian and Mediterranean techniques. Expect beautifully presented small plates, fresh sashimi, and inventive cocktails. Menu changes seasonally. Perfect for adventurous eaters and special occasion dinners.</p>
+                    <div class="drow"><span class="di">🍽️</span><span><strong>Cuisine:</strong> Pacific-Asian Fusion — Small Plates, Sashimi, Creative Mains</span></div>
+                    <div class="drow"><span class="di">⏰</span><span>Open Wed–Mon 5 PM – 11 PM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>88 Coral Avenue, Taniti City</span></div>
+                    <div class="drow"><span class="di">💳</span><span>All major credit cards accepted</span></div>
+                </div>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-img di-3">
+                    <span class="card-icon">☕</span>
+                    <span class="badge b-am">American-Style</span>
+                    <span class="badge b-family">Family Friendly</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">The Coral Café</h3>
+                    <p class="card-text">Taniti's favorite morning stop. Serves classic <strong>American breakfast fare</strong> — fluffy pancakes, eggs benedict, bacon and eggs — alongside fresh tropical smoothies and specialty coffees. Lunch highlights: deli-style sandwiches, soups, and salads. Great spot for families.</p>
+                    <div class="drow"><span class="di">🍽️</span><span><strong>Cuisine:</strong> American — Breakfast, Brunch, Lunch · Pancakes, Deli Sandwiches</span></div>
+                    <div class="drow"><span class="di">⏰</span><span>Open daily 7 AM – 3 PM</span></div>
+                    <div class="drow"><span class="di">📍</span><span>14 Seagrass Way, Taniti City</span></div>
+                    <div class="drow"><span class="di">💳</span><span>Accepts U.S. credit cards · Cash accepted</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<span class="anchor" id="transportation"></span>
+<section id="transportation">
+    <div class="inner">
+        <div class="sec-header reveal">
+            <p class="sec-label">Getting Around</p>
+            <h2 class="sec-title">Transportation on Taniti</h2>
+            <div class="sec-rule"></div>
+            <p class="sec-desc">Taniti is a small island that is easy to navigate. Here's everything you need to know after you land.</p>
+        </div>
+
+        <div class="t-grid">
+
+            <div class="t-card reveal">
+                <div class="t-icon">🚗</div>
+                <h3 class="t-title">Car Rental</h3>
+                <p class="t-text">The most flexible way to explore Taniti at your own pace. Rental cars are available <strong>directly at Taniti Airport</strong> — no need to arrange transportation into town first.</p>
+                <div class="hbox">
+                    <p>
+                        <strong>Island Wheels Car Rental</strong><br>
+                        📍 Taniti International Airport, Terminal A<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Arrivals Hall — Counter 4 (after baggage claim)<br>
+                        ⏰ Open daily 6:00 AM – 10:00 PM<br>
+                        📞 +1 (808) 555-0147<br><br>
+                        <strong>How to rent a car at the airport:</strong><br>
+                        After collecting your luggage, walk to the Arrivals Hall. Island Wheels is at Counter 4 — look for the orange sign. Present a valid driver's license, a major credit card, and your passport. No advance reservation required, though booking ahead is recommended June–August (peak season).<br><br>
+                        Rates from <strong>$45/day</strong> · SUVs &amp; minivans available for families.
+                    </p>
+                </div>
+            </div>
+
+            <div class="t-card reveal">
+                <div class="t-icon">🚕</div>
+                <h3 class="t-title">Taxis</h3>
+                <p class="t-text">Taxis are readily available at the airport and throughout Taniti City. Reliable and affordable — always available for airport pickup.</p>
+                <div class="hbox">
+                    <p>
+                        <strong>Taniti Taxi Co.</strong><br>
+                        📞 +1 (808) 555-0199 · Available 24/7<br><br>
+                        Flat rate from airport to Taniti City: <strong>$12</strong><br>
+                        Most drivers accept both cash and credit cards.
+                    </p>
+                </div>
+            </div>
+
+            <div class="t-card reveal">
+                <div class="t-icon">🚌</div>
+                <h3 class="t-title">Public Bus</h3>
+                <p class="t-text">Taniti operates a small but reliable public bus system connecting the airport, Taniti City, and key tourist destinations around the island.</p>
+                <div class="hbox">
+                    <p>
+                        <strong>Taniti Island Bus</strong><br>
+                        Runs daily 7:00 AM – 9:00 PM<br>
+                        Fare: <strong>$2/ride</strong> (exact change required)<br><br>
+                        Key routes: Airport ↔ City Center · City Center ↔ North Beach · City Center ↔ Volcano Base Camp
+                    </p>
+                </div>
+            </div>
+
+            <div class="t-card reveal">
+                <div class="t-icon">🚲</div>
+                <h3 class="t-title">Bicycle &amp; On Foot</h3>
+                <p class="t-text">Taniti City's main areas are very walkable. Bicycle rentals make it easy to explore the coastline at a leisurely pace.</p>
+                <div class="hbox">
+                    <p>
+                        <strong>Taniti Bike Rentals</strong><br>
+                        Multiple locations in Taniti City<br>
+                        Daily rate: <strong>$15/day</strong> · Half-day: $9<br>
+                        Helmets and locks included.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<span class="anchor" id="travel-info"></span>
+<section id="travel-info">
+    <div class="inner">
+        <div class="sec-header reveal">
+            <p class="sec-label">Before You Go</p>
+            <h2 class="sec-title">Travel Information</h2>
+            <div class="sec-rule"></div>
+            <p class="sec-desc">Everything you need to plan a smooth, enjoyable trip to Taniti Island.</p>
+        </div>
+
+        <div class="i-grid">
+
+            <div class="i-card reveal">
+                <div class="i-icon">💳</div>
+                <h3 class="i-title">Currency &amp; Payments</h3>
+                <p class="i-text">The official currency of Taniti is the U.S. Dollar (USD). Most businesses — hotels, restaurants, shops, and tour operators — accept U.S. credit cards including Visa, Mastercard, American Express, and Discover.</p>
+                <div class="i-hl">✅ Yes — U.S. credit cards are widely accepted on Taniti. Carry some cash for smaller vendors, markets, and the public bus system.</div>
+            </div>
+
+            <div class="i-card reveal">
+                <div class="i-icon">🛂</div>
+                <h3 class="i-title">Entry Requirements</h3>
+                <p class="i-text">U.S. citizens do not require a visa for stays up to 30 days. A valid U.S. passport is required. For stays beyond 30 days, a tourist visa must be obtained from the Tanitian consulate prior to arrival.</p>
+            </div>
+
+            <div class="i-card reveal">
+                <div class="i-icon">🏥</div>
+                <h3 class="i-title">Health &amp; Safety</h3>
+                <p class="i-text">Taniti is a very safe destination. A medical clinic in Taniti City handles minor injuries and illnesses. The nearest full hospital is on a neighboring island (~45 min by air). Travel insurance is strongly recommended.</p>
+            </div>
+
+            <div class="i-card reveal">
+                <div class="i-icon">☀️</div>
+                <h3 class="i-title">Climate &amp; Weather</h3>
+                <p class="i-text">Taniti enjoys a warm tropical climate year-round — 75°F to 88°F (24–31°C). Dry season (Nov–Apr) is ideal for beach activities. The wet season (May–Oct) brings short afternoon showers but is still very enjoyable.</p>
+            </div>
+
+            <div class="i-card reveal">
+                <div class="i-icon">🗣️</div>
+                <h3 class="i-title">Language</h3>
+                <p class="i-text">The official language is Tanitian, but English is widely spoken throughout the island — especially in hotels, restaurants, and tourist areas. Most signs are bilingual. U.S. visitors will have no trouble communicating.</p>
+            </div>
+
+            <div class="i-card reveal">
+                <div class="i-icon">🔌</div>
+                <h3 class="i-title">Power &amp; Connectivity</h3>
+                <p class="i-text">Taniti uses standard U.S.-style outlets (Type A/B, 120V, 60Hz). No adapter needed for American devices. Wi-Fi is available at most hotels and many restaurants. Local SIM cards available at the airport arrivals area.</p>
+            </div>
+
+        </div>
+
+        <div class="faq-wrap reveal">
+            <p class="sec-label">Frequently Asked Questions</p>
+            <h2 class="sec-title" style="margin-bottom:36px">Common Questions</h2>
+
+            <div class="faq-item">
+                <p class="faq-q">Do U.S. credit cards work on Taniti?</p>
+                <p class="faq-a">Yes. U.S. credit cards — Visa, Mastercard, American Express, and Discover — are accepted at most hotels, restaurants, tour operators, and shops on Taniti. Some smaller local vendors, street markets, and the public bus system require cash. We recommend carrying $50–$100 USD in cash for incidentals.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">Is Taniti a good destination for families with children?</p>
+                <p class="faq-a">Absolutely. Taniti is very family-friendly. Multiple hotels offer dedicated family rooms, and there are many activities suitable for children of all ages — glass-bottom boat tours (ages 5+), nature walks (all ages), coral reef snorkeling (ages 8+), zip-lining (ages 10+), and the volcano summit hike (ages 12+).</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">How do I rent a car after landing at Taniti Airport?</p>
+                <p class="faq-a">Island Wheels Car Rental is located in the Arrivals Hall at Counter 4 — just follow the signs after baggage claim. Present your driver's license, passport, and a major credit card. No advance booking required (though recommended June–August). Cars are available starting at $45/day, with SUVs and minivans available for families.</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">What's the best way to get from the airport to my hotel?</p>
+                <p class="faq-a">You can rent a car from Island Wheels in the Arrivals Hall, take a taxi (flat rate ~$12 to Taniti City), or catch the public bus (Route 1 departs every 30 min from the airport bus stop, $2 fare).</p>
+            </div>
+            <div class="faq-item">
+                <p class="faq-q">Is tap water safe to drink?</p>
+                <p class="faq-a">Tap water in Taniti City and most tourist areas is safe to drink. In more remote areas of the island, we recommend bottled water to be safe.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="f-logo">Visit <em>Taniti</em></div>
+    <p>The official tourism website of Taniti Island · Pacific Ocean</p>
+    <p>© 2025 Taniti Island Tourism Board · All rights reserved</p>
+</footer>
+
+<script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const siblings = [...entry.target.parentNode.children];
+                const idx = siblings.indexOf(entry.target);
+                setTimeout(() => entry.target.classList.add('shown'), 80 * (idx % 4));
+                ro.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => ro.observe(el));
+
+    const anchors   = document.querySelectorAll('.anchor[id]');
+    const navAs     = document.querySelectorAll('.nav-links a');
+    let ticking     = false;
+
+    function updateNav() {
+        const scrollY = window.scrollY + 80;
+        let current   = '';
+        anchors.forEach(a => { if (a.offsetTop <= scrollY) current = a.id; });
+        navAs.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(updateNav); ticking = true; }
+    });
+</script>
+
+</body>
+</html>
